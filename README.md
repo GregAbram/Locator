@@ -24,6 +24,28 @@ Unity 6000.3.10f1 (Mixed Reality template), with
 Controls: **Quest**: A scan now, B re-anchor, X forget learned tags, left
 trigger scan a room code. **iPhone**: the on-screen buttons.
 
+## Where it came from
+
+Locator replaces [SharedAR](https://github.com/GregAbram/SharedAR), an earlier
+prototype that is no longer maintained. SharedAR tested the idea of a shared-AR
+viewer that doesn't depend on its content. Locator keeps that idea in starter
+form:
+
+- **The room frame, the content and the app are separate.** The AprilTags
+  package finds the room. Your content goes under `Room/Content` in room
+  coordinates. The app is a thin shell declared in one editor script.
+- **Content can come from outside the app.** PVAR streams ParaView geometry in
+  through PVLink, and ABRAR streams ABR-styled data in. Neither is built into
+  the app.
+- **What matters is that viewers agree**, not that the room frame matches the
+  real walls exactly. The magenta reference post is how you check.
+- **Anchoring uses tag positions.** Survey the room once, on a Quest, and
+  every device uses the same tag positions.
+
+The AprilTags README's
+[Design history](https://github.com/GregAbram/AprilTags#design-history)
+explains why each of these choices was made.
+
 ## Building
 
 - Menu **Tools > Locator**: Configure iOS / Build iOS Xcode Project,
